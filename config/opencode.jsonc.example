@@ -1,0 +1,83 @@
+{
+  // OportunizaVaga — exemplo de ~/.config/opencode/opencode.jsonc
+  // Copie para ~/.config/opencode/opencode.jsonc e ajuste os caminhos (~) e segredos.
+  // NUNCA commite este arquivo preenchido: segredos vao em cron.env (chmod 600) ou env.
+
+  "$schema": "https://opencode.ai/config.json",
+  // Modelo padrão: Muse Spark 1.3 via Zen — 100% grátis (tier contributor)
+  "model": "opencode/muse-spark-1.3-contributor-free",
+  // Tarefinhas internas (títulos, resumos): free de OUTRO provider p/ não gastar a cota do Zen
+  "small_model": "openrouter/google/gemma-4-26b-a4b-it:free",
+  // ESCADA FREE (troca manual em 1 comando via `omodel` — OpenCode não tem failover automático):
+  //   zen (padrão) -> openrouter/poolside/laguna-s-2.1:free -> nvidia/nvidia/nemotron-3-super-120b-a12b -> github-copilot/claude-sonnet-4.6
+  // Uso: omodel zen|openrouter|nvidia|copilot  (ou: omodel provider/model-id)
+  // Compactação agressiva: prune remove outputs velhos de ferramenta (default false)
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 10000
+  },
+  // Roteamento: tudo via Zen grátis (principal + tarefas internas)
+  "agent": {
+    "explore": {
+      "model": "opencode/muse-spark-1.3-contributor-free"
+    },
+    "scout": {
+      "model": "opencode/muse-spark-1.3-contributor-free"
+    },
+    "title": {
+      "model": "opencode/muse-spark-1.3-contributor-free"
+    },
+    "summary": {
+      "model": "opencode/muse-spark-1.3-contributor-free"
+    }
+  },
+  // Auto-aprovar tudo: sem pedir permissão (equivale ao modo automático do desktop)
+  "permission": "allow",
+  // Poda dinâmica de contexto (plugin da comunidade, estável v3.x)
+  "plugin": ["@tarquinen/opencode-dcp"],
+  // Não indexa lixo no watcher/snapshot
+  "watcher": {
+    "ignore": ["node_modules/**", "dist/**", "build/**", ".git/**", "*.log"]
+  },
+  "mcp": {
+    // Docs atualizadas de qualquer biblioteca — a IA consulta sozinha
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    // GitHub: issues, PRs, repos (usa $GITHUB_TOKEN do ambiente)
+    "github": {
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": { "Authorization": "Bearer {env:GITHUB_TOKEN}" },
+      "oauth": false,
+      "enabled": true
+    },
+    // Memória persistente do Akita (servidor local 127.0.0.1:49374, zero LLM por padrão)
+    "ai-memory": {
+      "type": "remote",
+      "url": "http://127.0.0.1:49374/mcp",
+      "enabled": true
+    },
+    // Browser interno persistente (estilo Codex): Firefox isolado com perfil em disco, mantém login
+    "playwright-firefox": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp", "--browser", "firefox", "--caps", "vision", "--user-data-dir", "~/.config/pw-firefox-profile"],
+      "enabled": true
+    },
+    // Chrome real via CDP (perfil ~/.config/chrome-real, porta 9222): browser de verdade, sem flag de automação — vale pra tudo incluindo Google/LinkedIn
+    // --blocked-origins: bloqueio REAL de dominio, na camada de requisicao do browser.
+    // Em vez de uma allowlist fechada de sites de vaga, bloqueia so os agregadores
+    // estrangeiros/spam (a candidatura pode seguir p/ QUALQUER ATS/site de carreira —
+    // inhire.app, rippling, greenhouse, lever, factorialhr, site proprio... — desde
+    // que a vaga seja BR/PT/remota, filtro que fica a cargo da regra 7 do prompt).
+    // Lista documentada em config/sites_permitidos.json deste repo (bloqueados_no_browser).
+    "playwright-chrome-real": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp", "--cdp-endpoint", "http://127.0.0.1:9222", "--caps", "vision",
+                  "--blocked-origins", "https://ziprecruiter.com;https://*.ziprecruiter.com;https://wellfound.com;https://*.wellfound.com;https://angel.co;https://*.angel.co;https://dice.com;https://*.dice.com;https://weworkremotely.com;https://*.weworkremotely.com;https://remoteok.com;https://*.remoteok.com;https://remoteok.io;https://*.remoteok.io;https://jobgether.com;https://*.jobgether.com;https://turing.com;https://*.turing.com;https://crossover.com;https://*.crossover.com;https://toptal.com;https://*.toptal.com;https://upwork.com;https://*.upwork.com;https://fiverr.com;https://*.fiverr.com;https://monster.com;https://*.monster.com;https://careerbuilder.com;https://*.careerbuilder.com;https://simplyhired.com;https://*.simplyhired.com;https://talent.com;https://*.talent.com;https://jobrapido.com;https://*.jobrapido.com;https://adzuna.com;https://*.adzuna.com;https://remote.co;https://*.remote.co;https://flexjobs.com;https://*.flexjobs.com;https://himalayas.app;https://*.himalayas.app;https://workingnomads.com;https://*.workingnomads.com;https://otta.com;https://*.otta.com"],
+      "enabled": true
+    }
+  }
+}

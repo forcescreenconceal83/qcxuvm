@@ -1,0 +1,9 @@
+# Botão "Sponsor" do repositório.
+# github: usa seu handle real (JamesonHenrique). O botão só aparece depois de você
+# HABILITAR o GitHub Sponsors na conta: https://github.com/sponsors — sem isso o
+# link fica vazio. Descomente ko_fi/custom quando tiver esses canais.
+# Nunca coloque chave Pix/dado sensível aqui — linke uma página de doações.
+github: [JamesonHenrique]
+# ko_fi: SEU-USUARIO
+# Custom links (ex.: página de doações — nunca a chave Pix direta):
+# custom: ["https://sua-url.vercel.app/apoie"]

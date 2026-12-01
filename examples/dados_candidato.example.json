@@ -1,0 +1,88 @@
+{
+  "_COMO_USAR": "Copie para dados_candidato.json e preencha com SEUS dados reais. Este arquivo NUNCA vai ao git (.gitignore). O robô NUNCA inventa: campo vazio = ele registra 'bloqueado' em vez de chutar.",
+  "nome": "SEU NOME COMPLETO",
+  "email": "seu-email@example.com",
+  "email_contas": "seu-email-de-login@example.com",
+  "regra_emails": "email = CONTATO (CV, campo de e-mail de contato dos formularios, envio de CV por e-mail). email_contas = LOGIN (cadastro novo, Continuar com Google, reset de senha, codigo de verificacao); opcional, sem ele usa-se email. Plataformas que preenchem o e-mail da conta (LinkedIn/Indeed/Gupy): aceite, nao troque. Enquanto o e-mail de contato nao estiver logado no Chrome, nunca abra a caixa dele: todo Gmail do robo usa a caixa de email_contas.",
+  "telefone": "+55 (00) 90000-0000",
+  "linkedin": "https://www.linkedin.com/in/seu-perfil",
+  "github": "https://github.com/seu-usuario",
+  "instagram": "",
+  "facebook": "",
+  "local": "SUA CIDADE/UF",
+  "endereco": "SEU ENDEREÇO (só preenchido se você topar que o robô use em formulários)",
+  "formacao": "SEU CURSO - SUA FACULDADE (período) — descreva a situação REAL: cursando, completo, trancado...",
+  "regra_formacao": "Vaga que exige 'superior/graduação completa' NÃO é descarte automático: aplique informando a verdade deste campo 'formacao' (NUNCA marque 'concluído'/'completo' nem invente data de conclusão — se cursando, diga 'cursando'; em select sem essa opção, use 'incompleto'/'em andamento'). Só descarte por formação se a vaga exigir curso de OUTRA área ou pós-graduação obrigatória.",
+  "idiomas": "Português nativo; Inglês INTERMEDIÁRIO (só declare o real)",
+  "resumo": "SEU RESUMO PROFISSIONAL EM 3-4 LINHAS (verdadeiro)",
+  "objetivo": "Ex.: Atuar como desenvolvedor júnior remoto",
+  "palavras_chave_ats": ["Java", "Spring Boot", "Angular", "TypeScript"],
+  "contas": {
+    "gupy": "login via Google com o e-mail acima",
+    "gmail": "o e-mail acima, logado no Chrome do robô",
+    "linkedin": "sua conta (ver c-LinkedIn no prompt)"
+  },
+  "disponibilidade": {
+    "inicio": "imediato",
+    "tipo_contrato": ["CLT", "PJ"],
+    "jornada": "integral",
+    "modalidade": "remoto",
+    "viagens": "não",
+    "observacao": ""
+  },
+  "experiencia": {
+    "cargo_atual": "SEU CARGO REAL",
+    "empresa_atual": "SUA EMPRESA REAL",
+    "tecnologias": ["Java", "Spring Boot", "Angular", "PostgreSQL"],
+    "stacks_similares": ["React básico", "Vue básico", "NestJS", "FastAPI"],
+    "projetos_relevantes": "DESCREVA 2-3 PROJETOS REAIS",
+    "certificacoes": "",
+    "portfolio": "",
+    "inicio_cargo_atual": "2026-08",
+    "anos": "",
+    "regra_tempo_experiencia": "VAZIO DE PROPÓSITO: vazio = proibido afirmar tempo de experiência total (descreva por cargo/período, nunca por número de anos). Regra do robô: vaga pedindo ATÉ 3 anos (ex.: 'mínimo 2 anos', '2 anos', '2-3 anos', '2+ anos', '3+ anos', 'experiência comprovada de 2 anos') NÃO é descarte — o tempo pedido sozinho nunca bloqueia se for ≤3 anos, mesmo marcado como obrigatório. Só descarte por tempo se pedir 4+ anos ('4 anos', '5 anos', 'ampla/sólida experiência')."
+  },
+  "documentos": {
+    "cpf": "",
+    "rg": "",
+    "cnh": "",
+    "pis": "",
+    "observacao": "Só preencha se topar que o robô use em formulários; vazio = vaga vai para 'bloqueados'"
+  },
+  "preferencias": {
+    "salario": "base mínima + regra (ex.: base R$ X; se a vaga informar faixa, usar o meio dela)",
+    "cidade": "SUA CIDADE/UF",
+    "modalidade": "remoto",
+    "horario": "comercial",
+    "beneficios": ""
+  },
+  "respostas_padrao_gupy": {
+    "nome_mae": "",
+    "estado_civil": "",
+    "pretensao_regra": "base + meio da faixa quando informada; campo numérico nunca recebe 'A combinar'",
+    "data_nascimento": "",
+    "sexo": "",
+    "deficiencia": "não",
+    "pretensao_base": 0,
+    "equipamento_proprio": "sim",
+    "remuneracao_atual": "",
+    "beneficios": "",
+    "pretensao": "",
+    "indicacao": "não",
+    "trabalha_na_empresa": "não",
+    "cr_grade": "",
+    "area_interesse": "desenvolvimento de software",
+    "nivel_candidato": "júnior",
+    "frase_transferencia": "Ex.: 'Angular + TypeScript, transferível para React — disponível para atuar'"
+  },
+  "situacao_profissional": {
+    "status": "empregado",
+    "nivel": "estagiário|júnior",
+    "aceita_estagio": "não",
+    "aceita_junior": "sim",
+    "aceita_pleno": "não",
+    "aceita_senior": "não",
+    "aceita_lideranca": "não",
+    "observacao": ""
+  }
+}

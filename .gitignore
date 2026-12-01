@@ -1,0 +1,64 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Dados pessoais — NUNCA commitar (vale em qualquer subdir)
+**/dados_candidato.json
+**/cv_base.md
+**/aplicadas.json
+**/eventos.jsonl
+**/eventos.jsonl.1
+bot/perfil.json
+**/credenciais.tsv
+**/gmail_status.json
+**/quota-cache.json
+**/state/*/
+**/backups/
+**/prompt_loop.runtime.md
+**/reconhecimento-*.json
+**/cron.env
+**/auth.json
+**/cron*.env
+*.pdf
+*.log
+logs/
+*.bak-*
+.playwright-mcp/
+followup.log
+guardiao.log
+loop.log*
+monitor-keepalive.log
+monitor-pull.log
+quota-daemon.log
+chrome-real.log
+candidaturas-monitor.log
+# Perfil do browser (sessões logadas!) + caches/artefatos
+.chrome-profile/
+chrome-profile/
+*-chrome-real/
+node_modules/
+.next/
+.vercel/
+.DS_Store
+# Backups de edição
+*.tmp
+*~
+
+# Local agent worktrees
+.claude/worktrees/
+__pycache__/
+*.pyc
+
+# Descoberta deterministica / Telegram (config e estado locais; sessao do Telegram fica em ~/.config)
+**/telegram_canais.json
+**/descoberta.json
+**/vagas_fila.json
+**/telegram_vagas.json
+**/termo_idx
+**/pago_dia
+**/model_cooldown
+**/telegram.env
+*.session
+.venv-tg/
+**/*.json.lock
+
+# Estado do bot fora de um perfil (execucao avulsa)
+**/state/*.json
+**/state/*.falhas

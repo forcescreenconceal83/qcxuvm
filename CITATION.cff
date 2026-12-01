@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: OportunizaVaga
+message: "If you use this software, please cite it as below."
+type: software
+license: MIT
+repository-code: "https://github.com/JamesonHenrique/OportunizaVaga"
+url: "https://github.com/JamesonHenrique/OportunizaVaga"
+abstract: "Open-source bot for automatic applications to remote jobs in Brazil, for any seniority level and any field, running on your own PC at zero cost."
+keywords:
+  - jobs
+  - automation
+  - brazil
+  - careers
+  - remote
+authors:
+  - family-names: Henrique
+    given-names: Jameson
+    email: jameson.henrique.dev@gmail.com
+version: 0.2.0
+date-released: 2026-09-26

@@ -1,0 +1,80 @@
+{
+  "_nota": "Sites de BUSCA do rodizio (onde o agente procura vaga) + blocklist do browser. NAO e mais allowlist: o MCP playwright-chrome-real usa --blocked-origins (lista em bloqueados_no_browser), entao a candidatura pode seguir para QUALQUER ATS/site de carreira (inhire.app, rippling, greenhouse, lever, factorialhr, recrutei, site proprio...) desde que a vaga seja no Brasil, em portugues, remota e com contratacao brasileira (regra 7 do prompt_loop.md). IMPORTANTE: cada dominio de bloqueados_no_browser entra em DUAS formas, 'https://x.com' e 'https://*.x.com' — o wildcard sozinho NAO casa o dominio nu.",
+  "atualizado": "2026-09-25 (allowlist do browser trocada por blocklist; apply liberado p/ qualquer ATS)",
+  "restrito_a_area": {
+    "_nota": "id do rodizio -> area exigida. Perfil cuja area nao e tech pula estes sites (bot/perfil_render.py; override: perfil.sites_pular).",
+    "programathor": "tech",
+    "geekhunter": "tech"
+  },
+  "restrito_a_modelo": {
+    "_nota": "id do rodizio -> modelo exigido. Perfil que nao aceita esse modelo pula o site (bot/perfil_render.py).",
+    "trampardecasa": "remoto",
+    "remotar": "remoto"
+  },
+  "generalistas_grandes": {
+    "linkedin.com": "maior volume; Candidatura Simplificada e o caminho mais rapido",
+    "br.indeed.com": "agregador; melhor filtro de remoto + sort=date",
+    "catho.com.br": "generalista grande, muita vaga CLT",
+    "infojobs.com.br": "generalista, bom volume em todos os niveis",
+    "vagas.com.br": "generalista tradicional",
+    "glassdoor.com.br": "vagas + salarios",
+    "br.jooble.org": "agregador",
+    "empregos.com.br": "generalista",
+    "trabalhabrasil.com.br": "generalista, muito volume entrada",
+    "netvagas.com.br": "generalista"
+  },
+  "ats_onde_as_empresas_publicam": {
+    "gupy.io": "ATS mais usado no Brasil; use sua conta Google. Alto retorno",
+    "solides.com.br": "ATS (ex-Kenoby); todas as areas",
+    "abler.com.br": "ATS",
+    "inhire.io": "ATS focado em tech",
+    "talentify.in": "ATS",
+    "compleo.com.br": "ATS",
+    "99jobs.com": "ATS + portal"
+  },
+  "tech_e_remoto": {
+    "geekhunter.com.br": "so tech; conta ja criada",
+    "programathor.com.br": "so tech, muita vaga remota",
+    "trampardecasa.com.br": "so remoto",
+    "remotar.com.br": "so remoto",
+    "coodesh.com": "tech, processo por desafio",
+    "revelo.com.br": "tech",
+    "apinfo.com": "TI tradicional, muita vaga"
+  },
+  "auxiliares_necessarios": {
+    "google.com / gstatic.com / googleapis.com / googleusercontent.com": "login Google (Gupy) + reCAPTCHA + fontes",
+    "mail.google.com": "envio de CV por e-mail",
+    "licdn.com": "assets do LinkedIn",
+    "indeedassets.com / indeedcdn.com": "assets do Indeed",
+    "cloudfront.net / cloudflare.com / jsdelivr.net / recaptcha.net": "CDNs que esses sites usam"
+  },
+  "bloqueado_por_padrao": "So os sites de bloqueados_no_browser (agregadores gringos/spam, sem padrao de candidatura BR). O resto carrega; a regra 7 do prompt filtra vaga gringa pelo conteudo.",
+  "bloqueados_no_browser": [
+    "ziprecruiter.com",
+    "wellfound.com",
+    "angel.co",
+    "dice.com",
+    "weworkremotely.com",
+    "remoteok.com",
+    "remoteok.io",
+    "jobgether.com",
+    "turing.com",
+    "crossover.com",
+    "toptal.com",
+    "upwork.com",
+    "fiverr.com",
+    "monster.com",
+    "careerbuilder.com",
+    "simplyhired.com",
+    "talent.com",
+    "jobrapido.com",
+    "adzuna.com",
+    "remote.co",
+    "flexjobs.com",
+    "himalayas.app",
+    "workingnomads.com",
+    "otta.com"
+  ],
+  "verificado_em": "verifique cada site na sua máquina após configurar a blocklist",
+  "como_reverter": "restaure o backup do seu opencode.jsonc (ex.: cp ~/.config/opencode/opencode.jsonc.bak ~/.config/opencode/opencode.jsonc)"
+}

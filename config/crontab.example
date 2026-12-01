@@ -1,0 +1,59 @@
+# OportunizaVaga — exemplo de crontab. Ajuste BOT_DIR ao caminho do seu clone.
+# Edite com `crontab -e`. TZ fixo para logs e carimbos consistentes.
+TZ=America/Fortaleza
+BOT_DIR=$HOME/opensource/oportunizavaga
+
+# Supervisor: garante loop + Chrome de pe (a cada 5 min e no boot)
+@reboot                       $BOT_DIR/bot/guardiao.sh
+*/5 * * * *                   $BOT_DIR/bot/guardiao.sh
+
+# Publisher do monitor (opcional, so se usar monitor/): mantem o heartbeat no ar
+*/5 * * * *                   $BOT_DIR/scripts/monitor-keepalive.sh
+
+# "Correio" do monitor (opcional): atualiza o codigo do painel via git pull
+*/10 * * * *                  $BOT_DIR/scripts/pull-monitor.sh
+
+# Follow-up semanal das candidaturas (segundas 09:00; roda todo dia, mas so
+# executa de fato se o ultimo sucesso tiver 6+ dias — ver bot/followup.sh)
+0 9 * * *                     $BOT_DIR/bot/followup.sh >> $BOT_DIR/bot/followup.log 2>&1
+
+# Backup rotativo dos JSONs de estado (2x/dia; guarda as ultimas 14 copias)
+0 8,12 * * *                  $BOT_DIR/scripts/backup-jsons.sh >> $BOT_DIR/bot/backups/backup.log 2>&1
+
+# Resumo diario com alertas de anomalia (21h; --send exige TELEGRAM_BOT_TOKEN
+# e TELEGRAM_CHAT_ID no ambiente do cron, ex.: via cron.env)
+5 21 * * *                    $BOT_DIR/scripts/digest.sh --send >> $BOT_DIR/bot/digest.log 2>&1
+
+# Respostas de recrutadores no Gmail (08:40 e 18:40; espera o lock do Chrome por ate 15 min).
+# Le as caixas de "email" e "email_contas" do dados_candidato.json; so avanca o status.
+40 8,18 * * *                 python3 $BOT_DIR/bot/gmail-status.py >> $BOT_DIR/bot/gmail-status.log 2>&1
+
+# Telegram (opcional; exige bot/telegram_canais.json + credenciais + --login uma vez)
+0 8,13,18 * * *               $BOT_DIR/bot/tg-garimpo.sh
+
+# Validacao semantica do estado (o loop ja roda apos cada rodada; isto e redundancia barata)
+*/30 * * * *                  $BOT_DIR/scripts/validate-rodada.sh >> $BOT_DIR/bot/validate-rodada.log 2>&1
+
+# Mascara segredos nos logs (senhas do credenciais.tsv, tokens, CPF, codigos de 6 digitos). O loop ja limpa o log de
+# cada rodada ao fim dela (--forcar); esta varredura pega o resto (loop.log, followup.log...) e ignora arquivo
+# escrito ha menos de 30 min. Config: OV_CREDENTIALS_FILE, OV_REDACT_GLOBS (ver cabecalho de bot/redact-logs.py)
+*/10 * * * *                  python3 $BOT_DIR/bot/redact-logs.py >> $BOT_DIR/bot/logs/redact.log 2>&1
+
+# (Opcional, opt-in) Poda as sessoes antigas DO ROBO no opencode (o banco guarda os argumentos de toda tool-call,
+# senhas digitadas em formularios incluidas). So apaga titulo candidaturas-/followup- E pasta do robo, com mais de N dias
+# (created); nunca sessoes interativas suas. Teste antes com --dry. Config: OV_PODAR_PREFIXOS, OV_PODAR_PASTAS.
+#30 4 * * *                   python3 $BOT_DIR/bot/podar-sessoes.py 3 >> $BOT_DIR/bot/logs/podar-sessoes.log 2>&1
+
+# (Opcional) Status das candidaturas Gupy lido POR SCRIPT (sem LLM) em "Minhas candidaturas"; enquanto a leitura
+# tiver < 36h o follow-up semanal pula o Gupy. Precisa de sessao do Gupy no Chrome do robo + websocket-client.
+#10 9,19 * * *                $BOT_DIR/bot/chrome-lock.sh gupy alta 600 -- python3 $BOT_DIR/bot/gupy-status.py >> $BOT_DIR/bot/logs/gupy-status.log 2>&1
+
+# Dead man's switch: Telegram se o loop parar (2 checagens seguidas), o heartbeat do monitor envelhecer
+# (so com MONITOR_URL no ambiente do cron; sem ele essa checagem e pulada) ou o aplicadas.json quebrar
+*/15 * * * *                  $BOT_DIR/bot/vigia-vida.sh >> $BOT_DIR/bot/logs/vigia-vida.log 2>&1
+
+# Canario dos parsers de portal (opcional, com OV_DESCOBRIR=1): 1x/dia roda a busca do LinkedIn/Gupy AO VIVO e avisa no
+# Telegram se o markup mudou (sem isso um parser quebrado so vira "0 vagas novas" para sempre). 2-3 requisicoes/dia.
+30 7 * * *                    python3 $BOT_DIR/bot/canario-fontes.py >> $BOT_DIR/bot/logs/canario-fontes.log 2>&1
+
+# Relatorio de tokens por job (manual): python3 $BOT_DIR/scripts/tokens-relatorio.py 1
